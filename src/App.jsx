@@ -39,7 +39,7 @@ function App() {
       
       <div className="content" style={{ 
         opacity: introFinished ? 1 : 0, 
-        transition: 'opacity 2s ease-in-out',
+        transition: 'opacity 3s ease-in-out',
         height: introFinished ? 'auto' : '100vh',
         overflow: introFinished ? 'visible' : 'hidden'
       }}>

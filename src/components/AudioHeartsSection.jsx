@@ -4,32 +4,61 @@ import Confetti from 'react-confetti';
 import gsap from 'gsap';
 import { config } from '../config';
 
+// Import assets from content folder
+import video1 from '../assets/content/video1.mp4';
+import video2 from '../assets/content/video2.mp4';
+import video3 from '../assets/content/video3.mp4';  
+import video4 from '../assets/content/video4.mp4';
+import video5 from '../assets/content/video5.mp4';        
+
+// import audio1 from '../assets/content/audio1.mp3'; // Example
+// import image1 from '../assets/content/image1.jpg'; // Example
+
+// Map assets to IDs or names for easy access
+const assets = {
+  video1: video1,
+  video2: video2,
+  video3: video3,
+  video4: video4,
+  video5: video5,
+};
+
 const AudioHeartsSection = () => {
   const [activeHeart, setActiveHeart] = useState(null);
   const [showConfetti, setShowConfetti] = useState(false);
+  // Track opened hearts to reveal names
+  const [openedHearts, setOpenedHearts] = useState(new Set());
   const audioRef = useRef(null);
   const heartsRef = useRef([]);
   const [overlay, setOverlay] = useState(null);
   const videoRef = useRef(null);
 
   const handleHeartClick = (heart, index) => {
+    // Resolve src if it's a key in assets map
+    const src = assets[heart.src] || heart.src;
+
+    // Mark heart as opened
+    setOpenedHearts(prev => new Set(prev).add(heart.id));
+
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
 
-    if (heart.type === 'audio') {
+    if (heart.type === 'voice') { // Changed from 'audio' to 'voice' based on user request/config
       if (audioRef.current) {
-        audioRef.current.src = heart.src;
+        audioRef.current.src = src;
         audioRef.current.onended = () => {
           setActiveHeart(null);
         };
         audioRef.current.play().catch(() => {});
+        // Show overlay for audio too to show the name
+        setOverlay({ type: 'voice', src: src, label: heart.name, message: heart.message });
       }
     } else if (heart.type === 'video') {
-      setOverlay({ type: 'video', src: heart.src, label: heart.label, message: heart.message });
+      setOverlay({ type: 'video', src: src, label: heart.name, message: heart.message });
     } else if (heart.type === 'image') {
-      setOverlay({ type: 'image', src: heart.src, label: heart.label, message: heart.message });
+      setOverlay({ type: 'image', src: src, label: heart.name, message: heart.message });
     }
 
     setActiveHeart(heart.id);
@@ -98,56 +127,113 @@ const AudioHeartsSection = () => {
           left: 0,
           width: '100vw',
           height: '100vh',
-          backgroundColor: 'rgba(0,0,0,0.6)',
+          backgroundColor: 'rgba(0,0,0,0.8)',
+          backdropFilter: 'blur(5px)',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          zIndex: 1000
+          zIndex: 1000,
+          perspective: '1000px'
         }}>
-          <div style={{
-            backgroundColor: '#fff',
-            borderRadius: '10px',
-            padding: '20px',
-            maxWidth: '90vw',
-            maxHeight: '85vh',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.2)'
-          }}>
-            {overlay.type === 'video' && (
-              <video
-                ref={videoRef}
-                src={overlay.src}
-                controls
-                autoPlay
-                style={{ width: '80vw', maxWidth: '1000px', maxHeight: '70vh', borderRadius: '8px' }}
-              />
-            )}
-            {overlay.type === 'image' && (
-              <img
-                src={overlay.src}
-                alt={overlay.label}
-                style={{ width: '80vw', maxWidth: '1000px', maxHeight: '70vh', objectFit: 'contain', borderRadius: '8px' }}
-              />
-            )}
-            <div style={{ marginTop: '12px', textAlign: 'center' }}>
-              <div style={{ fontWeight: 600, color: '#333' }}>{overlay.label}</div>
-              {overlay.message && <div style={{ color: '#555' }}>{overlay.message}</div>}
-            </div>
-            <div style={{ marginTop: '16px', textAlign: 'center' }}>
-              <button
-                onClick={closeOverlay}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: '#ff6b6b',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '6px',
-                  cursor: 'pointer'
-                }}
-              >
-                Đóng
-              </button>
+          <div 
+            className="message-popup"
+            style={{
+              backgroundColor: '#fff',
+              borderRadius: '20px',
+              padding: '10px',
+              maxWidth: '90vw',
+              maxHeight: '85vh',
+              boxShadow: '0 20px 50px rgba(0,0,0,0.3)',
+              position: 'relative',
+              animation: 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              border: '4px solid #fff',
+              outline: '4px solid #ff6b6b'
+            }}
+          >
+            {/* Close button - absolute positioned like a sticker */}
+            <button
+              onClick={closeOverlay}
+              style={{
+                position: 'absolute',
+                top: '-20px',
+                right: '-20px',
+                width: '40px',
+                height: '40px',
+                backgroundColor: '#ff6b6b',
+                color: '#fff',
+                border: 'none',
+                borderRadius: '50%',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '20px',
+                boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
+                zIndex: 10
+              }}
+            >
+              ×
+            </button>
+
+            {/* Content Container with rounded corners */}
+            <div style={{
+              borderRadius: '15px',
+              overflow: 'hidden',
+              background: '#000'
+            }}>
+              {overlay.type === 'video' && (
+                <video
+                  ref={videoRef}
+                  src={overlay.src}
+                  controls
+                  autoPlay
+                  style={{ width: '80vw', maxWidth: '800px', maxHeight: '70vh', display: 'block' }}
+                />
+              )}
+              {overlay.type === 'image' && (
+                <img
+                  src={overlay.src}
+                  alt={overlay.label}
+                  style={{ width: '80vw', maxWidth: '800px', maxHeight: '70vh', objectFit: 'contain', display: 'block' }}
+                />
+              )}
+              {overlay.type === 'voice' && (
+                <div style={{ 
+                  textAlign: 'center', 
+                  padding: '4rem', 
+                  background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
+                  minWidth: '300px'
+                }}>
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    borderRadius: '50%',
+                    background: '#ff6b6b',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 20px',
+                    animation: 'pulse 1.5s infinite'
+                  }}>
+                    <FaPlay size={30} color="#fff" />
+                  </div>
+                  <div style={{ color: '#555', fontStyle: 'italic' }}>Đang phát lời chúc... 🎵</div>
+                </div>
+              )}
             </div>
           </div>
+          
+          <style>{`
+            @keyframes popIn {
+              0% { transform: scale(0.5) translateY(50px); opacity: 0; }
+              100% { transform: scale(1) translateY(0); opacity: 1; }
+            }
+            @keyframes pulse {
+              0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+              70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+              100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+            }
+          `}</style>
         </div>
       )}
 
@@ -169,10 +255,11 @@ const AudioHeartsSection = () => {
               <FaHeart size={80} />
             </div>
             <div style={{ marginTop: '10px', color: '#888', display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center' }}>
-              {heart.type === 'audio' && <FaPlay size={16} />}
+              {heart.type === 'voice' && <FaPlay size={16} />}
               {heart.type === 'video' && <FaVideo size={16} />}
               {heart.type === 'image' && <FaImage size={16} />}
-              <span>{heart.label}</span>
+              {/* Name hidden until clicked (shown in overlay), then revealed permanently */}
+              {openedHearts.has(heart.id) && <span>{heart.name}</span>}
             </div>
           </div>
         ))}

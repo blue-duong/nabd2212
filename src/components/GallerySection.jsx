@@ -43,7 +43,7 @@ const GallerySection = () => {
       }}
     >
       <h2 style={{ textAlign: 'center', marginBottom: '4rem', color: '#555', fontFamily: 'serif', fontSize: '2.5rem' }}>
-        Lời chúc của bạn bè
+        Greetings from friends
       </h2>
 
       <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
@@ -66,7 +66,7 @@ const GallerySection = () => {
               <div style={{ fontSize: '1.3rem', fontWeight: 600, color: '#333', marginBottom: '10px' }}>
                 {f.name}
               </div>
-              <div style={{ fontSize: '1.1rem', fontFamily: 'cursive', color: '#444', lineHeight: 1.6 }}>
+              <div style={{ fontSize: '1.1rem', fontFamily: 'cursive', color: '#444', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                 {f.message}
               </div>
             </div>

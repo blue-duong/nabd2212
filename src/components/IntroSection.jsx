@@ -1,72 +1,51 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { config } from '../config';
+import React, { useRef, useState } from 'react';
+import introVideo from '../assets/intro.mp4';
 
 const IntroSection = ({ onComplete }) => {
   const containerRef = useRef(null);
-  const textRef = useRef(null);
-  const audioRef = useRef(null);
+  const videoRef = useRef(null);
   const [showButton, setShowButton] = useState(true);
 
-  useEffect(() => {
-    // If user interacts, we can try to play audio
-    // But browsers block autoplay without interaction.
-    // So we show a start button.
-  }, []);
-
   const startExperience = () => {
-    setShowButton(false);
-    if (audioRef.current) {
-      audioRef.current.play().catch(e => console.log("Audio play failed", e));
+    // Manually make video visible immediately to ensure play/fullscreen works
+    if (videoRef.current) {
+      videoRef.current.style.visibility = 'visible';
+      videoRef.current.style.opacity = '1';
+      
+      const playPromise = videoRef.current.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.catch(e => console.log("Play error:", e));
+      }
+      
+      if (videoRef.current.requestFullscreen) {
+        videoRef.current.requestFullscreen().catch(e => console.log("Fullscreen error:", e));
+      } else if (videoRef.current.webkitRequestFullscreen) { /* Safari */
+        videoRef.current.webkitRequestFullscreen();
+      } else if (videoRef.current.msRequestFullscreen) { /* IE11 */
+        videoRef.current.msRequestFullscreen();
+      }
     }
+    
+    setShowButton(false);
+  };
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        if (containerRef.current) {
-          containerRef.current.style.display = 'none';
-        }
-        if (onComplete) onComplete();
+  const handleVideoEnded = () => {
+    // Start fade out animation
+    if (videoRef.current) {
+      videoRef.current.style.transition = 'opacity 1.5s ease-out';
+      videoRef.current.style.opacity = '0';
+    }
+    
+    // Wait for fade out to complete before hiding container and triggering completion
+    setTimeout(() => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
       }
-    });
-
-    // Initial state
-    gsap.set(textRef.current, { opacity: 0, y: 20 });
-
-    // Animation sequence
-    tl.to(textRef.current, { 
-      opacity: 1, 
-      y: 0, 
-      duration: 1.5, 
-      ease: "power2.out",
-      text: config.intro.firstText // Using text plugin or just changing content? 
-      // GSAP TextPlugin is not installed by default in light version, 
-      // so we'll just manipulate the DOM or use state if we wanted to be React-y,
-      // but pure GSAP is fine. Let's stick to simple fade out/in for text change.
-    })
-    .to(textRef.current, { 
-      opacity: 1, 
-      duration: 3, // Hold for 3 seconds
-    })
-    .to(textRef.current, {
-      opacity: 0,
-      y: -20,
-      duration: 1,
-      onComplete: () => {
-         if(textRef.current) textRef.current.innerText = config.intro.secondText;
+      if (containerRef.current) {
+        containerRef.current.style.display = 'none';
       }
-    })
-    .to(textRef.current, {
-      opacity: 1,
-      y: 0,
-      duration: 1.5,
-    })
-    .to(textRef.current, {
-      duration: 3 // Hold again
-    })
-    .to(containerRef.current, {
-        opacity: 0,
-        duration: 1
-    });
+      if (onComplete) onComplete();
+    }, 1500); // Match transition duration
   };
 
   return (
@@ -75,7 +54,7 @@ const IntroSection = ({ onComplete }) => {
       style={{
         height: '100vh',
         width: '100vw',
-        backgroundColor: '#0a0a23', // Deep navy
+        backgroundColor: '#000',
         color: 'white',
         display: 'flex',
         justifyContent: 'center',
@@ -87,8 +66,6 @@ const IntroSection = ({ onComplete }) => {
         zIndex: 50,
       }}
     >
-      <audio ref={audioRef} src={config.intro.audio} loop />
-      
       {showButton && (
         <button 
           onClick={startExperience}
@@ -100,27 +77,34 @@ const IntroSection = ({ onComplete }) => {
             color: 'white',
             border: 'none',
             borderRadius: '5px',
-            zIndex: 60
+            zIndex: 60,
+            position: 'relative'
           }}
         >
           Start Surprise 🎁
         </button>
       )}
 
-      {!showButton && (
-        <h1 
-          ref={textRef}
-          style={{
-            fontSize: '2rem',
-            textAlign: 'center',
-            maxWidth: '80%',
-            fontFamily: 'sans-serif',
-            opacity: 0
-          }}
-        >
-          {config.intro.firstText}
-        </h1>
-      )}
+      <video
+        ref={videoRef}
+        src={introVideo}
+        onEnded={handleVideoEnded}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          objectFit: 'cover',
+          zIndex: 55,
+          backgroundColor: '#000',
+          visibility: showButton ? 'hidden' : 'visible',
+          opacity: showButton ? 0 : 1,
+          transition: 'opacity 0.5s'
+        }}
+        playsInline
+        controls={false}
+      />
     </div>
   );
 };

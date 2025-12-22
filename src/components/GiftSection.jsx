@@ -34,7 +34,7 @@ const GiftSection = () => {
       style={{
         minHeight: '100vh',
         width: '100%',
-        background: 'linear-gradient(to right, #ffecd2 0%, #fcb69f 100%)', // Warm gradient
+        background: 'transparent',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',

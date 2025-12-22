@@ -13,18 +13,18 @@ export const config = {
   audioHearts: {
     title: "When you listen, you’ll hear love from everywhere 💖",
     hearts: [
-      { id: 1, audio: "https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg", label: "Heart 1" },
-      { id: 2, audio: "https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg", label: "Heart 2" },
-      { id: 3, audio: "https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg", label: "Heart 3" },
+      { id: 1, type: "audio", src: "https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg", label: "Audio 1", message: "Chúc mừng sinh nhật! Luôn vui vẻ nhé." },
+      { id: 2, type: "video", src: "https://www.w3schools.com/html/mov_bbb.mp4", label: "Video 1", message: "Những lời chúc từ xa gửi đến bạn." },
+      { id: 3, type: "image", src: "https://via.placeholder.com/800x450", label: "Hình 1", message: "Sinh nhật vui vẻ! Cười thật tươi nhé." }
     ],
   },
   gallery: {
-    images: [
-      { id: 1, src: "https://via.placeholder.com/300x400", caption: "Our first trip" },
-      { id: 2, src: "https://via.placeholder.com/300x400", caption: "Her favorite smile" },
-      { id: 3, src: "https://via.placeholder.com/300x400", caption: "Unforgettable moment" },
-      { id: 4, src: "https://via.placeholder.com/300x400", caption: "Sunny day" },
-      { id: 5, src: "https://via.placeholder.com/300x400", caption: "Just us" },
+    friends: [
+      { id: 1, name: "Lan", message: "Chúc bạn sinh nhật thật vui vẻ, luôn rạng rỡ và hạnh phúc!" },
+      { id: 2, name: "Minh", message: "Tuổi mới thật nhiều may mắn và thành công nhé!" },
+      { id: 3, name: "Huyền", message: "Luôn mạnh khỏe, bình an, và đạt được mọi điều bạn mong ước." },
+      { id: 4, name: "Quân", message: "Chúc bạn luôn cười thật tươi và có nhiều kỷ niệm đẹp!" },
+      { id: 5, name: "Trang", message: "Happy birthday! Mong bạn luôn được yêu thương và trân trọng." },
     ],
   },
   gift: {

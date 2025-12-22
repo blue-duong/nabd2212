@@ -1,1 +1,163 @@
-/* App specific styles if any */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.birthday-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root {
+  --accent-pink: #ff6b6b;
+  --accent-lilac: #a889ff;
+  --accent-purple: #6c5ce7;
+  --accent-mint: #00b894;
+  --accent-yellow: #ffd166;
+  --accent-sky: #74b9ff;
+}
+
+.birthday-bg .blobs,
+.birthday-bg .sparkles {
+  position: absolute;
+  inset: 0;
+}
+
+.birthday-bg .blob {
+  position: absolute;
+  width: 36vw;
+  height: 36vw;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+  animation: blobMove 18s ease-in-out infinite;
+}
+
+@keyframes blobMove {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(2vw,-2vh,0) scale(1.05); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+.birthday-bg .blobs .blob:nth-child(1) {
+  left: 6%;
+  top: -8%;
+  background: radial-gradient(closest-side, rgba(255,107,107,0.36), transparent 70%);
+  animation-duration: 20s;
+}
+.birthday-bg .blobs .blob:nth-child(2) {
+  right: -8%;
+  top: -10%;
+  background: radial-gradient(closest-side, rgba(108,92,231,0.36), transparent 70%);
+  animation-duration: 22s;
+}
+.birthday-bg .blobs .blob:nth-child(3) {
+  left: -10%;
+  bottom: -12%;
+  background: radial-gradient(closest-side, rgba(0,184,148,0.36), transparent 70%);
+  animation-duration: 21s;
+}
+.birthday-bg .blobs .blob:nth-child(4) {
+  right: -12%;
+  bottom: -10%;
+  background: radial-gradient(closest-side, rgba(255,209,102,0.36), transparent 70%);
+  animation-duration: 19s;
+}
+.birthday-bg .blobs .blob:nth-child(5) {
+  left: 28%;
+  top: 22%;
+  background: radial-gradient(closest-side, rgba(168,137,255,0.32), transparent 70%);
+  animation-duration: 23s;
+}
+.birthday-bg .blobs .blob:nth-child(6) {
+  right: 26%;
+  bottom: 22%;
+  background: radial-gradient(closest-side, rgba(116,185,255,0.32), transparent 70%);
+  animation-duration: 24s;
+}
+
+.birthday-bg .sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  opacity: 0.0;
+  animation: sparkleFloat 6s linear infinite;
+}
+
+@keyframes sparkleFloat {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  10% { opacity: 0.5; }
+  50% { transform: translateY(-20vh) scale(1); opacity: 0.7; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-40vh) scale(0.95); opacity: 0; }
+}
+
+.birthday-bg .sparkles .sparkle:nth-child(odd) { animation-duration: 7s; }
+.birthday-bg .sparkles .sparkle:nth-child(3n) { animation-duration: 8s; }
+.birthday-bg .sparkles .sparkle:nth-child(5n) { animation-duration: 9s; }
+.birthday-bg .sparkles .sparkle:nth-child(2n) { animation-delay: 0.8s; }
+.birthday-bg .sparkles .sparkle:nth-child(4n) { animation-delay: 1.3s; }
+.birthday-bg .sparkles .sparkle:nth-child(7n) { animation-delay: 1.9s; }
+
+@media (max-width: 1024px) {
+  .birthday-bg .sparkles { display: none; }
+  .birthday-bg .blob { filter: blur(28px); opacity: 0.25; }
+}
+
+.birthday-banner {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  color: #ff6b6b;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 3;
+  pointer-events: none;
+  animation: bannerPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes bannerPulse {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.03); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.birthday-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1000px 1000px at 10% 8%, rgba(255,107,107,0.12), transparent 62%),
+    radial-gradient(900px 900px at 92% 12%, rgba(108,92,231,0.12), transparent 62%),
+    radial-gradient(900px 900px at 18% 88%, rgba(0,184,148,0.12), transparent 62%),
+    radial-gradient(1000px 1000px at 85% 86%, rgba(255,209,102,0.12), transparent 62%),
+    radial-gradient(6px 6px at 15% 25%, rgba(255,107,107,0.25), transparent 60%),
+    radial-gradient(6px 6px at 28% 42%, rgba(108,92,231,0.25), transparent 60%),
+    radial-gradient(6px 6px at 42% 18%, rgba(0,184,148,0.25), transparent 60%),
+    radial-gradient(6px 6px at 60% 30%, rgba(255,209,102,0.25), transparent 60%),
+    radial-gradient(6px 6px at 75% 22%, rgba(255,107,107,0.25), transparent 60%),
+    radial-gradient(6px 6px at 88% 38%, rgba(108,92,231,0.25), transparent 60%),
+    radial-gradient(6px 6px at 20% 70%, rgba(0,184,148,0.25), transparent 60%),
+    radial-gradient(6px 6px at 35% 85%, rgba(255,209,102,0.25), transparent 60%),
+    radial-gradient(6px 6px at 52% 78%, rgba(255,107,107,0.25), transparent 60%),
+    radial-gradient(6px 6px at 68% 65%, rgba(108,92,231,0.25), transparent 60%),
+    radial-gradient(6px 6px at 82% 80%, rgba(0,184,148,0.25), transparent 60%),
+    linear-gradient(135deg, #fff6fb 0%, #fef9e7 100%);
+}

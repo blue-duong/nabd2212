@@ -37,19 +37,19 @@ const GallerySection = () => {
       ref={containerRef}
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(to top, #fff1eb 0%, #ace0f9 100%)', // Soft gradient
+        background: 'transparent',
         padding: '4rem 2rem',
         overflowX: 'hidden'
       }}
     >
       <h2 style={{ textAlign: 'center', marginBottom: '4rem', color: '#555', fontFamily: 'serif', fontSize: '2.5rem' }}>
-        Our Memories
+        Lời chúc của bạn bè
       </h2>
 
       <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
-        {config.gallery.images.map((img, index) => (
+        {config.gallery.friends.map((f, index) => (
           <div 
-            key={img.id}
+            key={f.id}
             ref={el => itemsRef.current[index] = el}
             style={{
               display: 'flex',
@@ -62,32 +62,17 @@ const GallerySection = () => {
               boxShadow: '0 5px 15px rgba(0,0,0,0.05)'
             }}
           >
-            {/* Image Placeholder */}
-            <div style={{ 
-              flex: '1', 
-              minWidth: '200px',
-              width: isMobile ? '100%' : 'auto',
-              height: '300px',
-              backgroundImage: `url(${img.src})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              borderRadius: '10px'
-            }} />
-            
-            {/* Caption */}
-            <div style={{ flex: '1', textAlign: isMobile ? 'center' : (index % 2 === 0 ? 'left' : 'right') }}>
-              <p style={{ fontSize: '1.5rem', fontFamily: 'cursive', color: '#444' }}>
-                {img.caption}
-              </p>
+            <div style={{ flex: 1, textAlign: isMobile ? 'center' : (index % 2 === 0 ? 'left' : 'right') }}>
+              <div style={{ fontSize: '1.3rem', fontWeight: 600, color: '#333', marginBottom: '10px' }}>
+                {f.name}
+              </div>
+              <div style={{ fontSize: '1.1rem', fontFamily: 'cursive', color: '#444', lineHeight: 1.6 }}>
+                {f.message}
+              </div>
             </div>
           </div>
         ))}
       </div>
-      
-      <p style={{ textAlign: 'center', marginTop: '3rem', color: '#888' }}>
-        {/* Comment for user customization */}
-        {/* To add your photos, update the URLs in src/config.js */}
-      </p>
     </div>
   );
 };

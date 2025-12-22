@@ -31,7 +31,7 @@ const VideoSection = () => {
       style={{
         minHeight: '100vh',
         width: '100%',
-        background: 'linear-gradient(to bottom, #ffe4e1, #ffc0cb)', // Light pink gradient
+        background: 'transparent',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',

@@ -6,12 +6,12 @@ export const config = {
     video: "", // Placeholder
   },
   video: {
-    title: "Here are some voices from home wishing you a happy birthday…",
+    title: "Here are some voices from your loved ones wishing you a happy birthday…",
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4", // Placeholder
     captions: "",
   },
   audioHearts: {
-    title: "Here are some voices from home wishing you a happy birthday… 💖",
+    title: "Here are some voices from your loved ones wishing you a happy birthday… 💖",
     hearts: [
       { id: 1, type: "video", src: "video1",  name: "Tiến Lợi", message: "Chúc mừng sinh nhật!" },
       { id: 2, type: "video", src: "video2",  name: "Thục Uyên", message: "Happy Birthday!" },
@@ -41,7 +41,7 @@ Dù sau này mỗi đứa có bận rộn, có lớn hơn, có đổi thay ra sa
 
 Chúc mày tuổi mới thật nhiều niềm vui, ít buồn thôi, tiền thì nhiều lên, stress thì bớt lại, và lúc nào cần tao — tao vẫn ở đây, không đi đâu hết.
 Thương mày nhiều lắm, con bạn thân của tao  ( đù vuýp, thấm!)💕` },
-      // { id: 4, name: "Quân", message: "Chúc bạn luôn cười thật tươi và có nhiều kỷ niệm đẹp!" },
+      { id: 4, name: "máyépthuỷlực", message: "Chúc chị tuổi mới tràn đầy niềm vui sức khoẻ,chúc bà tiền vô như nước tiền ra nhỏ giọt sớm lên v10 nha😍" },
       // { id: 5, name: "Trang", message: "Happy birthday! Mong bạn luôn được yêu thương và trân trọng." },
     ],
   },

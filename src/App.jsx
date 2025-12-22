@@ -69,11 +69,21 @@ function App() {
         height: introFinished ? 'auto' : '100vh',
         overflow: introFinished ? 'visible' : 'hidden'
       }}>
-        <VideoSection />
-        <AudioHeartsSection />
-        <GallerySection />
-        <GiftSection />
-        <EndingSection />
+        <div id="video-section">
+          <VideoSection />
+        </div>
+        <div id="hearts-section">
+          <AudioHeartsSection />
+        </div>
+        <div id="gallery-section">
+          <GallerySection />
+        </div>
+        <div id="gift-section">
+          <GiftSection />
+        </div>
+        <div id="ending-section">
+          <EndingSection />
+        </div>
       </div>
     </div>
   );

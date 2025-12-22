@@ -32,6 +32,7 @@ const GiftSection = () => {
     <div 
       ref={containerRef}
       style={{
+        position: 'relative',
         minHeight: '100vh',
         width: '100%',
         background: 'transparent',

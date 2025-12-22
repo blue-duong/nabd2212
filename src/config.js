@@ -8,7 +8,7 @@ export const config = {
   video: {
     title: "Here are some voices from home wishing you a happy birthday…",
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4", // Placeholder
-    captions: "Sending you all our love! ❤️",
+    captions: "",
   },
   audioHearts: {
     title: "Here are some voices from home wishing you a happy birthday… 💖",

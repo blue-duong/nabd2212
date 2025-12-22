@@ -8,10 +8,8 @@ const EndingSection = () => {
   const audioRef = useRef(null);
 
   useEffect(() => {
-    // Attempt to play music on mount (might be blocked if no interaction, but user has likely interacted by now)
-    if (audioRef.current) {
-      audioRef.current.play().catch(e => console.log("Audio autoplay blocked", e));
-    }
+    // Inject styles for animations
+    const style = document.createElement('style');
   }, []);
 
   const handleReplay = () => {

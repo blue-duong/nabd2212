@@ -36,6 +36,7 @@ const GallerySection = () => {
     <div 
       ref={containerRef}
       style={{
+        position: 'relative',
         minHeight: '100vh',
         background: 'transparent',
         padding: '4rem 2rem',

@@ -108,6 +108,7 @@ const AudioHeartsSection = () => {
 
   return (
     <div style={{
+      position: 'relative',
       minHeight: '100vh',
       width: '100%',
       background: 'transparent',
@@ -255,29 +256,82 @@ const AudioHeartsSection = () => {
       <div className="glass-card" style={{ display: 'flex', gap: '40px', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '1000px', width: '90%' }}>
         {config.audioHearts.hearts.map((heart, index) => (
           <div 
-            key={heart.id} 
+            key={heart.id}
+            ref={el => heartsRef.current[index] = el}
             onClick={() => handleHeartClick(heart, index)}
-            style={{ cursor: 'pointer', textAlign: 'center' }}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              transition: 'transform 0.3s ease',
+              position: 'relative' // for label
+            }}
+            onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
+            onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
-            <div 
-              ref={el => heartsRef.current[index] = el}
-              style={{
-                color: activeHeart === heart.id ? '#ff4081' : '#ff80ab',
-                transition: 'color 0.3s',
-                filter: activeHeart === heart.id ? 'drop-shadow(0 0 10px #ff4081)' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
-              }}
-            >
-              <FaHeart size={80} />
+             {/* Heart Icon Container */}
+            <div style={{
+              width: '80px',
+              height: '80px',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              background: openedHearts.has(heart.id) 
+                ? 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)' // Lighter/different color when opened
+                : 'linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%)',
+              borderRadius: '50%',
+              boxShadow: '0 10px 20px rgba(255, 107, 107, 0.4)',
+              marginBottom: '10px',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+                <FaHeart size={40} color="white" style={{ zIndex: 2 }} />
+                
+                {/* Type indicator icon (small) */}
+                <div style={{
+                    position: 'absolute',
+                    bottom: '15px',
+                    right: '15px',
+                    zIndex: 3,
+                    color: 'rgba(255,255,255,0.9)'
+                }}>
+                    {heart.type === 'voice' && <FaPlay size={12} />}
+                    {/* {heart.type === 'video' && <FaVideo size={12} />} */}
+                    {heart.type === 'image' && <FaImage size={12} />}
+                </div>
+
+                {/* Shine effect */}
+                <div style={{
+                    position: 'absolute',
+                    top: '-50%',
+                    left: '-50%',
+                    width: '200%',
+                    height: '200%',
+                    background: 'linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%)',
+                    transform: 'rotate(45deg)',
+                    animation: 'shine 3s infinite'
+                }} />
             </div>
-            <div style={{ marginTop: '10px', color: '#888', display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center' }}>
-              {heart.type === 'voice' && <FaPlay size={16} />}
-              {heart.type === 'image' && <FaImage size={16} />}
-              {/* Name hidden until clicked (shown in overlay), then revealed permanently */}
-              {openedHearts.has(heart.id) && <span>{heart.name}</span>}
+
+            {/* Label below heart */}
+            <div style={{
+                color: '#fff',
+                fontWeight: 'bold',
+                textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                fontSize: '1.1rem',
+                marginTop: '5px',
+                padding: '4px 12px',
+                background: 'rgba(255,255,255,0.2)',
+                borderRadius: '15px',
+                backdropFilter: 'blur(5px)'
+            }}>
+                {heart.label}
             </div>
           </div>
         ))}
       </div>
+      
     </div>
   );
 };

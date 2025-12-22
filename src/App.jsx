@@ -28,6 +28,32 @@ function App() {
             />
           ))}
         </div>
+        {/* Floating Icons for extra decoration - Reduced count and localized to sides */}
+        <div className="floating-icons">
+          {Array.from({ length: 12 }).map((_, i) => { // Reduced from 20 to 12
+             const icons = ['❤️', '✨', '🎵', '🎂', '🎁', '🎈', '🌸', '💖'];
+             const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+             // Calculate position to avoid center (content area)
+             // 0-20% (left side) or 80-100% (right side)
+             const isLeft = Math.random() > 0.5;
+             const leftPos = isLeft ? Math.random() * 20 : 80 + Math.random() * 20;
+             
+             return (
+               <div 
+                 key={`float-${i}`} 
+                 className="floating-icon"
+                 style={{
+                   left: `${leftPos}%`,
+                   animationDelay: `${Math.random() * 20}s`,
+                   fontSize: `${Math.random() * 20 + 20}px`,
+                   animationDuration: `${20 + Math.random() * 15}s` // Slower animation
+                 }}
+               >
+                 {randomIcon}
+               </div>
+             );
+          })}
+        </div>
       </div>
       <div className="birthday-banner">
         <span>🎂</span>

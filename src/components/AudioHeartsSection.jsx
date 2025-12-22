@@ -9,7 +9,9 @@ import video1 from '../assets/content/video1.mp4';
 import video2 from '../assets/content/video2.mp4';
 import video3 from '../assets/content/video3.mp4';  
 import video4 from '../assets/content/video4.mp4';
-import video5 from '../assets/content/video5.mp4';        
+import video5 from '../assets/content/video5.mp4';
+import video6 from '../assets/content/video6.mp4';
+
 
 // import audio1 from '../assets/content/audio1.mp3'; // Example
 // import image1 from '../assets/content/image1.jpg'; // Example
@@ -21,6 +23,7 @@ const assets = {
   video3: video3,
   video4: video4,
   video5: video5,
+  video6: video6,
 };
 
 const AudioHeartsSection = () => {
@@ -50,8 +53,12 @@ const AudioHeartsSection = () => {
         audioRef.current.src = src;
         audioRef.current.onended = () => {
           setActiveHeart(null);
+          // Manually dispatch ended event to notify MusicControl to resume
+          document.dispatchEvent(new Event('media_ended'));
         };
-        audioRef.current.play().catch(() => {});
+        audioRef.current.play().then(() => {
+          document.dispatchEvent(new Event('media_started'));
+        }).catch(() => {});
         // Show overlay for audio too to show the name
         setOverlay({ type: 'voice', src: src, label: heart.name, message: heart.message });
       }
@@ -90,6 +97,11 @@ const AudioHeartsSection = () => {
     if (videoRef.current) {
       videoRef.current.pause();
     }
+    // Also stop audio if it's playing
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    document.dispatchEvent(new Event('media_ended'));
     setOverlay(null);
     setActiveHeart(null);
   };
@@ -112,7 +124,7 @@ const AudioHeartsSection = () => {
       <h2 style={{ 
         color: '#ff6b6b', 
         marginBottom: '3rem', 
-        textAlign: 'center',
+        textAlign: 'center', 
         fontFamily: 'cursive',
         fontSize: '2rem',
         padding: '0 20px'
@@ -187,6 +199,9 @@ const AudioHeartsSection = () => {
                   src={overlay.src}
                   controls
                   autoPlay
+                  onPlay={() => document.dispatchEvent(new Event('media_started'))}
+                  onPause={() => document.dispatchEvent(new Event('media_ended'))}
+                  onEnded={() => document.dispatchEvent(new Event('media_ended'))}
                   style={{ width: '80vw', maxWidth: '800px', maxHeight: '70vh', display: 'block' }}
                 />
               )}
@@ -237,7 +252,7 @@ const AudioHeartsSection = () => {
         </div>
       )}
 
-      <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap', justifyContent: 'center' }}>
+      <div className="glass-card" style={{ display: 'flex', gap: '40px', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '1000px', width: '90%' }}>
         {config.audioHearts.hearts.map((heart, index) => (
           <div 
             key={heart.id} 
@@ -247,16 +262,15 @@ const AudioHeartsSection = () => {
             <div 
               ref={el => heartsRef.current[index] = el}
               style={{
-                color: activeHeart === heart.id ? '#ff4081' : '#ffcdd2',
+                color: activeHeart === heart.id ? '#ff4081' : '#ff80ab',
                 transition: 'color 0.3s',
-                filter: activeHeart === heart.id ? 'drop-shadow(0 0 10px #ff4081)' : 'none'
+                filter: activeHeart === heart.id ? 'drop-shadow(0 0 10px #ff4081)' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
               }}
             >
               <FaHeart size={80} />
             </div>
             <div style={{ marginTop: '10px', color: '#888', display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center' }}>
               {heart.type === 'voice' && <FaPlay size={16} />}
-              {heart.type === 'video' && <FaVideo size={16} />}
               {heart.type === 'image' && <FaImage size={16} />}
               {/* Name hidden until clicked (shown in overlay), then revealed permanently */}
               {openedHearts.has(heart.id) && <span>{heart.name}</span>}

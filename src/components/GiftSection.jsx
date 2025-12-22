@@ -59,15 +59,12 @@ const GiftSection = () => {
 
       <div 
         ref={letterRef}
+        className="glass-card"
         style={{
           display: 'none', // Initially hidden
           opacity: 0,
           transform: 'translateY(50px)',
-          backgroundColor: 'rgba(255,255,255,0.9)',
-          padding: '40px',
-          borderRadius: '10px',
           maxWidth: '600px',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
           textAlign: 'center'
         }}
       >

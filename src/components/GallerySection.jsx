@@ -51,15 +51,13 @@ const GallerySection = () => {
           <div 
             key={f.id}
             ref={el => itemsRef.current[index] = el}
+            className="glass-card"
             style={{
               display: 'flex',
               flexDirection: isMobile ? 'column' : (index % 2 === 0 ? 'row' : 'row-reverse'),
               alignItems: 'center',
               gap: '2rem',
-              backgroundColor: 'rgba(255,255,255,0.6)',
-              padding: '20px',
-              borderRadius: '15px',
-              boxShadow: '0 5px 15px rgba(0,0,0,0.05)'
+              // Styles handled by glass-card class
             }}
           >
             <div style={{ flex: 1, textAlign: isMobile ? 'center' : (index % 2 === 0 ? 'left' : 'right') }}>

@@ -41,7 +41,7 @@ const VideoSection = () => {
         boxSizing: 'border-box'
       }}
     >
-      <div ref={contentRef} style={{ textAlign: 'center', maxWidth: '800px', width: '100%' }}>
+      <div ref={contentRef} className="glass-card" style={{ textAlign: 'center', maxWidth: '800px', width: '100%' }}>
         <h2 style={{ color: '#d81b60', marginBottom: '1rem', fontFamily: 'serif', fontSize: '2rem' }}>
           {config.intro.firstText}
         </h2>
@@ -87,6 +87,9 @@ const VideoSection = () => {
             <video 
               src={videoHPBD} 
               controls 
+              onPlay={() => document.dispatchEvent(new Event('media_started'))}
+              onPause={() => document.dispatchEvent(new Event('media_ended'))}
+              onEnded={() => document.dispatchEvent(new Event('media_ended'))}
               style={{ width: '100%', height: 'auto', maxHeight: '70vh', display: 'block' }}
             >
               Your browser does not support the video tag.

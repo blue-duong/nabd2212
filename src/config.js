@@ -16,14 +16,15 @@ export const config = {
       { id: 1, type: "video", src: "video1",  name: "Tiến Lợi", message: "Chúc mừng sinh nhật!" },
       { id: 2, type: "video", src: "video2",  name: "Thục Uyên", message: "Happy Birthday!" },
       { id: 3, type: "video", src: "video3",  name: "Trivy&Dat09 :))", message: "Luôn vui vẻ nhé!" },
-      { id: 4, type: "video", src: "video4", name: "Nhi", message: "Tuổi mới rực rỡ!" },
-      { id: 5, type: "video", src: "video5", name: "Hiếu", message: "Happy birthday! Mong bạn luôn được yêu thương và trân trọng." },
+      { id: 4, type: "video", src: "video4", name: "Nhi", message: "Tuổi mới rực rỡ!" }, 
+      { id: 5, type: "video", src: "video5", name: "Cu Win", message: "Tuổi mới rực rỡ!" }, 
+
+      { id: 6, type: "video", src: "video6", name: "Hiếu", message: "Happy birthday! Mong bạn luôn được yêu thương và trân trọng." },
     ],
   },
   gallery: {
     friends: [
       { id: 1, name: "Sú thuật sư", message: "\"You have successfully stolen another year from the jaws of eternity.\"(happy burthday)" },
-      
       { id: 2, name: "Tuệ", message: "Tui dứ anh Phi chúc cưng sinh nhật zui zẻ nhoá. Ở bển đừng có nhớ tui quá mà móc. Tủi mới chúc cưng mãi mập, luôn hạnh phúc và sớm qay về anh em mình ngồi lại bàn lại cái cách sống. Hẹn cưng 1 ngày hong xa. Iu iu 🎂🎊🎈" },
       { id: 3, name: "Thục Uyên", message: `🎂 Happy Birthday con bạn thân yêu dấu của tao 🎂
 
@@ -58,6 +59,6 @@ Blue`,
   ending: {
     title: "Happy Birthday, My Love 🎆",
     subtitle: "Counting the days until I see you again 💞",
-    music: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3", // Placeholder
+    music: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", // Placeholder for Count on Me
   },
 };
